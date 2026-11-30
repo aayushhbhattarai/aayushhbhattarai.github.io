@@ -8,7 +8,7 @@
   --border: #232730;
   --text: #eceef2;
   --text-muted: #8b92a0;
-  --accent: #38bdf8; /* Muted electric sky blue */
+  --accent: #38bdf8;
   --accent-dim: rgba(56, 189, 248, 0.12);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -86,8 +86,9 @@ a {
 }
 
 .nav-logo {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
@@ -130,14 +131,8 @@ a {
    4. Hero Section
    ========================================= */
 .hero {
-  padding: 88px 0 72px;
+  padding: 84px 0 72px;
   border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 16px;
 }
 
 .hero h1 {
@@ -166,7 +161,9 @@ a {
   font-size: 13px;
   padding: 9px 16px;
   border-radius: var(--radius);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-primary {
@@ -504,6 +501,12 @@ a {
 
 .art-item:hover .art-label {
   opacity: 1;
+}
+
+.art-more-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
 }
 
 /* =========================================
