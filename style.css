@@ -12,6 +12,7 @@
   --accent-dim: rgba(56, 189, 248, 0.12);
   --font-sans: 'Varela Round', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-tags: 'Nunito', sans-serif;
   --radius: 6px;
   --max-w: 880px;
 }
