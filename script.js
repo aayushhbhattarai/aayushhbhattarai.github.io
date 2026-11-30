@@ -4,7 +4,7 @@
 const softwareProjects = [
   {
     title: "Mini-Shell-C",
-    description: "Lightweight Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
+    description: "Independent Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
     tags: ["C", "Systems", "POSIX"],
     repo: "https://github.com/aayushhbhattarai/Mini-Shell-C"
   },
@@ -16,8 +16,8 @@ const softwareProjects = [
   },
   {
     title: "Assembly-based-IBAN-Account_Validator",
-    description: "Low-level banking IBAN checksum verification routine written in RISC-V assembly with Python test harness integration.",
-    tags: ["RISC-V Assembly", "Python", "Low-Level"],
+    description: "University project implementing banking IBAN checksum verification in RISC-V assembly with Python test harness integration.",
+    tags: ["RISC-V Assembly", "Python", "University Project"],
     repo: "https://github.com/aayushhbhattarai/Assembly-based-IBAN-Account_Validator"
   },
   {
@@ -41,7 +41,7 @@ const softwareProjects = [
 ];
 
 // =========================================
-// 2. Visual Archive Data (All 44 Files in /projects)
+// 2. Visual Archive Data (All 48 Files in /projects)
 // =========================================
 const artArchive = [
   // 3D & Environments
@@ -169,22 +169,36 @@ softwareProjects.forEach((proj) => {
 });
 
 // =========================================
-// 6. Render Visual Archive & Lightbox
+// 6. Render Visual Archive (3 Rows Default) & Lightbox
 // =========================================
 const artGrid = document.getElementById("art-grid");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const artMoreWrap = document.getElementById("art-more-wrap");
+const artMoreBtn = document.getElementById("art-more-btn");
+
 const lightbox = document.getElementById("lightbox");
 const lightboxMedia = document.getElementById("lightbox-media");
 const lightboxCaption = document.getElementById("lightbox-caption");
 const lightboxClose = document.getElementById("lightbox-close");
 
-function renderArt(filter = "all") {
-  artGrid.innerHTML = "";
-  const items = filter === "all"
-    ? artArchive
-    : artArchive.filter((item) => item.category === filter);
+let currentFilter = "all";
+let isExpanded = false;
 
-  items.forEach((item) => {
+function getInitialLimit() {
+  // 4 columns on desktop = 12 items (3 rows); 2 columns on mobile = 6 items (3 rows)
+  return window.innerWidth <= 768 ? 6 : 12;
+}
+
+function renderArt() {
+  artGrid.innerHTML = "";
+  const filtered = currentFilter === "all"
+    ? artArchive
+    : artArchive.filter((item) => item.category === currentFilter);
+
+  const limit = getInitialLimit();
+  const visibleItems = isExpanded ? filtered : filtered.slice(0, limit);
+
+  visibleItems.forEach((item) => {
     const isVideo = item.file.toLowerCase().endsWith(".mp4");
     const path = `projects/${encodeURIComponent(item.file)}`;
     const tile = document.createElement("button");
@@ -210,7 +224,30 @@ function renderArt(filter = "all") {
     tile.addEventListener("click", () => openLightbox(path, item.title, isVideo));
     artGrid.appendChild(tile);
   });
+
+  if (filtered.length > limit) {
+    artMoreWrap.hidden = false;
+    const remaining = filtered.length - limit;
+    artMoreBtn.textContent = isExpanded ? "Show less" : `Show more (+${remaining})`;
+  } else {
+    artMoreWrap.hidden = true;
+  }
 }
+
+artMoreBtn.addEventListener("click", () => {
+  isExpanded = !isExpanded;
+  renderArt();
+});
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    isExpanded = false;
+    renderArt();
+  });
+});
 
 function openLightbox(src, title, isVideo) {
   lightboxMedia.innerHTML = isVideo
@@ -227,14 +264,6 @@ function closeLightbox() {
   lightboxMedia.innerHTML = "";
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderArt(btn.dataset.filter);
-  });
-});
-
 lightboxClose.addEventListener("click", closeLightbox);
 lightbox.querySelector(".lightbox-backdrop").addEventListener("click", closeLightbox);
 document.addEventListener("keydown", (e) => {
@@ -244,4 +273,4 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Initial render
-renderArt("all");
+renderArt();
