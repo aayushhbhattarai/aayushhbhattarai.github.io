@@ -41,7 +41,7 @@ const softwareProjects = [
     description: "Independent Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
     tags: ["C", "Systems", "POSIX"],
     repo: "https://github.com/aayushhbhattarai/Mini-Shell-C"
-  }
+  },
   
   
   {
