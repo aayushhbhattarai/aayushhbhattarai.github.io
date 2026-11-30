@@ -1,622 +1,247 @@
-/* =========================================
-   1. Variables & Theme Tokens
-   ========================================= */
-:root {
-  --bg: #0c0d10;
-  --surface: #13151a;
-  --surface-hover: #191c23;
-  --border: #232730;
-  --text: #eceef2;
-  --text-muted: #8b92a0;
-  --accent: #38bdf8; /* Muted electric sky blue */
-  --accent-dim: rgba(56, 189, 248, 0.12);
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --radius: 6px;
-  --max-w: 880px;
-}
-
-[data-theme="light"] {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-hover: #f3f4f6;
-  --border: #e5e7eb;
-  --text: #111827;
-  --text-muted: #6b7280;
-  --accent: #0284c7;
-  --accent-dim: rgba(2, 132, 199, 0.08);
-}
-
-/* =========================================
-   2. Reset & Base Typography
-   ========================================= */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.mono {
-  font-family: var(--font-mono);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* =========================================
-   3. Sticky Navigation
-   ========================================= */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background-color: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-logo {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.nav-links {
-  display: flex;
-  gap: 24px;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--text-muted);
-  transition: color 0.15s ease;
-}
-
-.nav-links a:hover {
-  color: var(--text);
-}
-
-.theme-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.theme-btn:hover {
-  border-color: var(--text-muted);
-  color: var(--text);
-}
-
-/* =========================================
-   4. Hero Section
-   ========================================= */
-.hero {
-  padding: 88px 0 72px;
-  border-bottom: 1px solid var(--border);
-}
-
-.eyebrow {
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  margin-bottom: 20px;
-}
-
-.hero-bio {
-  max-width: 640px;
-  color: var(--text-muted);
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 32px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn-primary, .btn-secondary {
-  font-size: 13px;
-  padding: 9px 16px;
-  border-radius: var(--radius);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-primary {
-  background-color: var(--accent-dim);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-}
-
-.btn-primary:hover {
-  background-color: var(--accent);
-  color: var(--bg);
-}
-
-.btn-secondary {
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-}
-
-.btn-secondary:hover {
-  border-color: var(--text-muted);
-  color: var(--text);
-}
-
-/* =========================================
-   5. Sections & Shared Headers
-   ========================================= */
-.section {
-  padding: 64px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.section-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.section-sub {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-/* =========================================
-   6. About Section
-   ========================================= */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.about-text p {
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.about-text strong {
-  color: var(--text);
-  font-weight: 500;
-}
-
-.skills-title {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-}
-
-.skills-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.skills-list li {
-  font-size: 12px;
-  color: var(--text);
-  padding: 6px 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-/* =========================================
-   7. Background / Experience Tabs
-   ========================================= */
-.tabs-container {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 32px;
-}
-
-.tab-list {
-  display: flex;
-  flex-direction: column;
-  border-left: 1px solid var(--border);
-}
-
-.tab-btn {
-  background: transparent;
-  border: none;
-  border-left: 2px solid transparent;
-  margin-left: -1px;
-  padding: 10px 16px;
-  text-align: left;
-  font-size: 13px;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.tab-btn:hover {
-  color: var(--text);
-  background-color: var(--surface);
-}
-
-.tab-btn.active {
-  color: var(--accent);
-  border-left-color: var(--accent);
-  background-color: var(--accent-dim);
-}
-
-.panel-header h3 {
-  font-size: 16px;
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.panel-header .accent {
-  color: var(--accent);
-}
-
-.panel-date {
-  display: block;
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.panel-bullets {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.panel-bullets li {
-  position: relative;
-  padding-left: 18px;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.panel-bullets li::before {
-  content: "▹";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-
-/* =========================================
-   8. Software Grid
-   ========================================= */
-.software-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.project-card:hover {
-  border-color: var(--text-muted);
-  transform: translateY(-2px);
-}
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.card-title {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-.card-link {
-  font-size: 12px;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.card-link:hover {
-  color: var(--accent);
-}
-
-.card-desc {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag {
-  font-size: 11px;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-/* =========================================
-   9. Visual / Art Archive Grid
-   ========================================= */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.filter-btn {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 12px;
-  padding: 5px 12px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--text-muted);
-  color: var(--text);
-}
-
-.filter-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-dim);
-}
-
-.art-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.art-item {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.art-item:hover {
-  border-color: var(--accent);
-}
-
-.art-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.video-tile {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 12px;
-  text-align: center;
-  background: var(--surface);
-  color: var(--text-muted);
-}
-
-.video-badge {
-  font-size: 11px;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-
-.art-label {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 6px 8px;
-  font-size: 10px;
-  background: rgba(12, 13, 16, 0.85);
-  color: #eceef2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.art-item:hover .art-label {
-  opacity: 1;
-}
-
-/* =========================================
-   10. Footer & Lightbox Modal
-   ========================================= */
-.footer {
-  padding: 32px 0;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-}
-
-.footer-links a:hover {
-  color: var(--text);
-}
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.lightbox.open {
-  display: flex;
-}
-
-.lightbox-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.85);
-}
-
-.lightbox-content {
-  position: relative;
-  z-index: 1;
-  max-width: 90vw;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.lightbox-close {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.lightbox-media img,
-.lightbox-media video {
-  max-width: 85vw;
-  max-height: 75vh;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  display: block;
-}
-
-.lightbox-caption {
-  align-self: flex-start;
-  font-size: 12px;
-  color: #d1d5db;
-}
-
-/* =========================================
-   11. Responsive Breakpoints
-   ========================================= */
-@media (max-width: 768px) {
-  .about-grid,
-  .tabs-container,
-  .software-grid {
-    grid-template-columns: 1fr;
+// =========================================
+// 1. Software Projects Data (GitHub Repos)
+// =========================================
+const softwareProjects = [
+  {
+    title: "Mini-Shell-C",
+    description: "Lightweight Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
+    tags: ["C", "Systems", "POSIX"],
+    repo: "https://github.com/aayushhbhattarai/Mini-Shell-C"
+  },
+  {
+    title: "Hex_Dump_in_C",
+    description: "Command-line binary inspection utility that reads raw files and outputs formatted hexadecimal and ASCII byte representations.",
+    tags: ["C", "Binary I/O", "CLI"],
+    repo: "https://github.com/aayushhbhattarai/Hex_Dump_in_C"
+  },
+  {
+    title: "Assembly-based-IBAN-Account_Validator",
+    description: "Low-level banking IBAN checksum verification routine written in RISC-V assembly with Python test harness integration.",
+    tags: ["RISC-V Assembly", "Python", "Low-Level"],
+    repo: "https://github.com/aayushhbhattarai/Assembly-based-IBAN-Account_Validator"
+  },
+  {
+    title: "GUI-based-Matrix-Multiplication",
+    description: "Desktop matrix computation tool written in C featuring an interactive graphical interface for linear algebra operations.",
+    tags: ["C", "GUI", "Algorithms"],
+    repo: "https://github.com/aayushhbhattarai/GUI-based-Matrix-Multiplication"
+  },
+  {
+    title: "Interactive-Football-Analytics-Workspace-WIP",
+    description: "Modular Python analytics environment for exploring match events, player metrics, and tactical football datasets.",
+    tags: ["Python", "Data Analysis", "Football"],
+    repo: "https://github.com/aayushhbhattarai/Interactive-Football-Analytics-Workspace-WIP"
+  },
+  {
+    title: "World-Cup-Team-Profiler",
+    description: "Jupyter Notebook data pipeline profiling international football squads through statistical comparisons and performance metrics.",
+    tags: ["Jupyter", "Python", "Statistics"],
+    repo: "https://github.com/aayushhbhattarai/World-Cup-Team-Profiler"
   }
+];
 
-  .tab-list {
-    flex-direction: row;
-    overflow-x: auto;
-    border-left: none;
-    border-bottom: 1px solid var(--border);
-  }
+// =========================================
+// 2. Visual Archive Data (All 44 Files in /projects)
+// =========================================
+const artArchive = [
+  // 3D & Environments
+  { file: "CLIFF1.png", title: "Cliff Environment Render", category: "3d" },
+  { file: "TEMPLE.png", title: "Ancient Temple Scene", category: "3d" },
+  { file: "trmple.png", title: "Temple Lighting Study", category: "3d" },
+  { file: "forest-CRF.png", title: "Forest Render", category: "3d" },
+  { file: "MAIN_gv002_0034.png", title: "3D Scene Frame 0034", category: "3d" },
+  { file: "ETERNAL-PEACE.png", title: "Eternal Peace", category: "3d" },
+  { file: "DUNKRIK3.png", title: "Dunkirk Atmosphere Study", category: "3d" },
+  { file: "NEPAL.png", title: "Nepal Landscape Tribute", category: "3d" },
+  { file: "DASHAIN.png", title: "Dashain Festival Artwork", category: "3d" },
+  { file: "INSOMNIA.png", title: "Insomnia", category: "3d" },
+  { file: "KNOWLEDGE1.png", title: "Knowledge Composition", category: "3d" },
+  { file: "RINGD.png", title: "Ring Render", category: "3d" },
+  { file: "STARWARS.png", title: "Sci-Fi Render", category: "3d" },
+  { file: "RETRO.png", title: "Retro Synth Scene", category: "3d" },
+  { file: "sunflower.png", title: "Sunflower Study", category: "3d" },
+  { file: "dream.png", title: "Dreamscape", category: "3d" },
+  { file: "comeback.png", title: "Comeback", category: "3d" },
+  { file: "000.png", title: "Render Study 000", category: "3d" },
+  { file: "2.png", title: "Render Study 02", category: "3d" },
+  { file: "3-3.png", title: "Render Study 03", category: "3d" },
+  { file: "idkbro_0000.png", title: "Experimental Frame", category: "3d" },
+  { file: "q.png", title: "Abstract Composition Q", category: "3d" },
 
-  .tab-btn {
-    border-left: none;
-    border-bottom: 2px solid transparent;
-    margin-left: 0;
-    margin-bottom: -1px;
-    white-space: nowrap;
-  }
+  // Motion & Video (.mp4)
+  { file: "My Video1.mp4", title: "Motion Study 01", category: "video" },
+  { file: "My Video2.mp4", title: "Motion Study 02", category: "video" },
+  { file: "My Video7.mp4", title: "Motion Study 07", category: "video" },
+  { file: "My Video15.mp4", title: "Motion Study 15", category: "video" },
+  { file: "My Video16.mp4", title: "Motion Study 16", category: "video" },
+  { file: "My Video29.mp4", title: "Motion Study 29", category: "video" },
+  { file: "My Video39.mp4", title: "Motion Study 39", category: "video" },
+  { file: "out.mp4", title: "Rendered Sequence Output", category: "video" },
 
-  .tab-btn.active {
-    border-left-color: transparent;
-    border-bottom-color: var(--accent);
-  }
+  // Character & Stylized Art
+  { file: "VIKING.png", title: "Viking Character Render", category: "character" },
+  { file: "spiderman_poster_recreation_by_aayushbhattarai_de9mqdm.png", title: "Spider-Man Poster Recreation", category: "character" },
+  { file: "mountain_wolf_by_aayushbhattarai_de9mq56.png", title: "Mountain Wolf Illustration", category: "character" },
+  { file: "red_panda_by_aayushbhattarai_deavkkn.png", title: "Red Panda Illustration", category: "character" },
+  { file: "GOAT.png", title: "Stylized Goat Study", category: "character" },
+  { file: "croc.png", title: "Crocodile Study", category: "character" },
+  { file: "deer4.png", title: "Deer Silhouette Render", category: "character" },
+  { file: "doge.png", title: "Doge Render", category: "character" },
+  { file: "alfred.png", title: "Alfred Portrait", category: "character" },
+  { file: "kanye.png", title: "Stylized Portrait", category: "character" },
 
-  .art-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  // Logos & Graphic Design
+  { file: "Blender_logo_no_text.svg.png", title: "Blender Icon Study", category: "design" },
+  { file: "Godot.png", title: "Godot Engine Graphic", category: "design" },
+  { file: "ps.svg", title: "Photoshop Vector Mark", category: "design" },
+  { file: "logo-modified.png", title: "Personal Logo Variant", category: "design" },
+  { file: "logoo.png", title: "Brand Mark Concept", category: "design" },
+  { file: "biohazard.png", title: "Biohazard Emblem", category: "design" },
+  { file: "heart.png", title: "Heart Graphic", category: "design" },
+  { file: "PETSLOVER.png", title: "Pets Lover Emblem", category: "design" }
+];
+
+// =========================================
+// 3. Theme Toggle
+// =========================================
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const rootEl = document.documentElement;
+
+const savedTheme = localStorage.getItem("theme") || "dark";
+rootEl.setAttribute("data-theme", savedTheme);
+themeIcon.textContent = savedTheme === "dark" ? "☀" : "☾";
+
+themeToggle.addEventListener("click", () => {
+  const current = rootEl.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  rootEl.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+  themeIcon.textContent = next === "dark" ? "☀" : "☾";
+});
+
+// =========================================
+// 4. Interactive Background Tabs
+// =========================================
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    tabPanels.forEach((p) => {
+      p.classList.remove("active");
+      p.hidden = true;
+    });
+
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    const targetPanel = document.getElementById(`panel-${btn.dataset.tab}`);
+    targetPanel.classList.add("active");
+    targetPanel.hidden = false;
+  });
+});
+
+// =========================================
+// 5. Render Software Cards
+// =========================================
+const softwareGrid = document.getElementById("software-grid");
+
+softwareProjects.forEach((proj) => {
+  const card = document.createElement("article");
+  card.className = "project-card";
+  card.innerHTML = `
+    <div>
+      <div class="card-top">
+        <h3 class="card-title">${proj.title}</h3>
+        <a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="card-link mono">repo ↗</a>
+      </div>
+      <p class="card-desc">${proj.description}</p>
+    </div>
+    <div class="card-tags mono">
+      ${proj.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+    </div>
+  `;
+  softwareGrid.appendChild(card);
+});
+
+// =========================================
+// 6. Render Visual Archive & Lightbox
+// =========================================
+const artGrid = document.getElementById("art-grid");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const lightbox = document.getElementById("lightbox");
+const lightboxMedia = document.getElementById("lightbox-media");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+
+function renderArt(filter = "all") {
+  artGrid.innerHTML = "";
+  const items = filter === "all"
+    ? artArchive
+    : artArchive.filter((item) => item.category === filter);
+
+  items.forEach((item) => {
+    const isVideo = item.file.toLowerCase().endsWith(".mp4");
+    const path = `projects/${encodeURIComponent(item.file)}`;
+    const tile = document.createElement("button");
+    tile.className = "art-item";
+    tile.type = "button";
+    tile.setAttribute("aria-label", `Open ${item.title}`);
+
+    if (isVideo) {
+      tile.innerHTML = `
+        <div class="video-tile mono">
+          <span class="video-badge">▶ MP4</span>
+          <span style="font-size: 11px;">${item.file}</span>
+        </div>
+        <span class="art-label mono">${item.title}</span>
+      `;
+    } else {
+      tile.innerHTML = `
+        <img src="${path}" alt="${item.title}" loading="lazy" />
+        <span class="art-label mono">${item.title}</span>
+      `;
+    }
+
+    tile.addEventListener("click", () => openLightbox(path, item.title, isVideo));
+    artGrid.appendChild(tile);
+  });
 }
+
+function openLightbox(src, title, isVideo) {
+  lightboxMedia.innerHTML = isVideo
+    ? `<video src="${src}" controls autoplay playsinline></video>`
+    : `<img src="${src}" alt="${title}" />`;
+  lightboxCaption.textContent = title;
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  lightboxMedia.innerHTML = "";
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderArt(btn.dataset.filter);
+  });
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+lightbox.querySelector(".lightbox-backdrop").addEventListener("click", closeLightbox);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightbox.classList.contains("open")) {
+    closeLightbox();
+  }
+});
+
+// Initial render
+renderArt("all");
