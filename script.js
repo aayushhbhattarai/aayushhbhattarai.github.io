@@ -3,17 +3,26 @@
 // =========================================
 const softwareProjects = [
   {
-    title: "Mini-Shell-C",
-    description: "Independent Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
-    tags: ["C", "Systems", "POSIX"],
-    repo: "https://github.com/aayushhbhattarai/Mini-Shell-C"
+    title: "Interactive-Football-Analytics-Workspace-WIP",
+    description: "Modular Python analytics environment for exploring match events, player metrics, and tactical football datasets.",
+    tags: ["Python", "Data Analysis", "Football"],
+    repo: "https://github.com/aayushhbhattarai/Interactive-Football-Analytics-Workspace-WIP"
   },
+
+  {
+    title: "mnist-drawing-recognizing-ai-model",
+    description: "computer vision project built with PyTorch to recognize handwritten digits and custom sketches using a Convolutional Neural Network (CNN)",
+    tags: ["Python", "Data Analysis", "AI", "Machine Learning"],
+    repo: "https://github.com/aayushhbhattarai/mnist-drawing-recognizing-ai-model"
+  },
+  
   {
     title: "Hex_Dump_in_C",
     description: "Command-line binary inspection utility that reads raw files and outputs formatted hexadecimal and ASCII byte representations.",
     tags: ["C", "Binary I/O", "CLI"],
     repo: "https://github.com/aayushhbhattarai/Hex_Dump_in_C"
   },
+  
   {
     title: "Assembly-based-IBAN-Account_Validator",
     description: "University project implementing banking IBAN checksum verification in RISC-V assembly with Python test harness integration.",
@@ -26,12 +35,15 @@ const softwareProjects = [
     tags: ["C", "GUI", "Algorithms"],
     repo: "https://github.com/aayushhbhattarai/GUI-based-Matrix-Multiplication"
   },
+
   {
-    title: "Interactive-Football-Analytics-Workspace-WIP",
-    description: "Modular Python analytics environment for exploring match events, player metrics, and tactical football datasets.",
-    tags: ["Python", "Data Analysis", "Football"],
-    repo: "https://github.com/aayushhbhattarai/Interactive-Football-Analytics-Workspace-WIP"
-  },
+    title: "Mini-Shell-C",
+    description: "Independent Unix command-line shell implemented in C supporting command parsing, process creation, and execution control.",
+    tags: ["C", "Systems", "POSIX"],
+    repo: "https://github.com/aayushhbhattarai/Mini-Shell-C"
+  }
+  
+  
   {
     title: "World-Cup-Team-Profiler",
     description: "Jupyter Notebook data pipeline profiling international football squads through statistical comparisons and performance metrics.",
