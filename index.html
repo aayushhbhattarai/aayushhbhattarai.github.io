@@ -1,123 +1,180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aayush Bhattarai | 3D & Visual Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aayush Bhattarai — CS &amp; Creative Tech</title>
+  <meta name="description" content="Portfolio of Aayush Bhattarai, MINT (IT) student at Saarland University building low-level systems, football analytics, and 3D visual art." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="noise-overlay"></div>
-    <div class="cursor"></div>
-
-    <nav>
-        <div class="logo hover-target">AB.</div>
-        <div class="links">
-            <a href="#work" class="hover-target">Works</a>
-            <a href="#about" class="hover-target">About</a>
-            <a href="#contact" class="hover-target">Contact</a>
-        </div>
-    </nav>
-
-    <main>
-        <section id="hero" class="hero fade-in">
-            <div class="hero-content">
-                <span class="eyebrow">Digital Artist & Computer Science Student [cite: 2, 5, 18]</span>
-                <h1>Aayush<br>Bhattarai</h1>
-                <p class="tagline">Blending technical precision with 3D storytelling. Based in Saarbrücken. [cite: 2, 42]</p>
-            </div>
-            <div class="scroll-indicator">
-                <div class="line"></div>
-            </div>
-        </section>
-
-        <section id="work" class="work">
-            <h3 class="section-title fade-in-up">Selected Creations</h3>
-            <div class="work-grid">
-                <div class="work-item tall tilt-card fade-in-up" data-src="projects/mountain_wolf_by_aayushbhattarai_de9mq56.png" data-type="image">
-                    <div class="img-container">
-                        <img src="projects/mountain_wolf_by_aayushbhattarai_de9mq56.png" alt="Mountain Wolf" loading="lazy">
-                    </div>
-                    <div class="work-info">
-                        <h4>Mountain Wolf</h4>
-                        <span>Environment Design</span>
-                    </div>
-                </div>
-
-                <div class="work-item tilt-card fade-in-up delay-1" data-src="projects/ETERNAL-PEACE.png" data-type="image">
-                    <div class="img-container">
-                        <img src="projects/ETERNAL-PEACE.png" alt="Eternal Peace" loading="lazy">
-                    </div>
-                    <div class="work-info">
-                        <h4>Eternal Peace</h4>
-                        <span>3D Composition</span>
-                    </div>
-                </div>
-
-                <div class="work-item wide tilt-card fade-in-up" data-src="projects/spiderman_poster_recreation_by_aayushbhattarai_de9mqdm.png" data-type="image">
-                    <div class="img-container">
-                        <img src="projects/spiderman_poster_recreation_by_aayushbhattarai_de9mqdm.png" alt="Spiderman Poster" loading="lazy">
-                    </div>
-                    <div class="work-info">
-                        <h4>Spiderman</h4>
-                        <span>Poster Recreation</span>
-                    </div>
-                </div>
-
-                <div class="work-item tilt-card fade-in-up delay-2" data-src="projects/red_panda_by_aayushbhattarai_deavkkn.png" data-type="image">
-                    <div class="img-container">
-                        <img src="projects/red_panda_by_aayushbhattarai_deavkkn.png" alt="Red Panda" loading="lazy">
-                    </div>
-                    <div class="work-info">
-                        <h4>Red Panda</h4>
-                        <span>Procedural Shading</span>
-                    </div>
-                </div>
-
-                <div class="work-item tilt-card fade-in-up" data-src="projects/out.mp4" data-type="video">
-                    <div class="img-container">
-                        <video src="projects/out.mp4" muted loop playsinline></video>
-                    </div>
-                    <div class="work-info">
-                        <h4>Motion Reel</h4>
-                        <span>Animation</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="about">
-            <div class="about-grid">
-                <div class="about-text fade-in-up">
-                    <h3 class="section-title">The Process</h3>
-                    <p>Multilingual creator (English, German C1, Nepali) bridging the gap between Computer Science and Digital Art. [cite: 15, 42] Specializing in Blender3D and Adobe Photoshop to create fotorealistic renders. [cite: 10, 13]</p>
-                </div>
-                <div class="skills-tags fade-in-up delay-1">
-                    <span class="tag">Blender</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Lighting</span>
-                    <span class="tag">Shading</span>
-                    <span class="tag">Retouching</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact">
-            <div class="contact-wrap fade-in-up">
-                <h2>Ready to create?</h2>
-                <a href="mailto:baayush061@gmail.com" class="main-link hover-target">baayush061@gmail.com [cite: 3]</a>
-                <div class="socials">
-                    <a href="https://linkedin.com/in/aayushbhattarail" target="_blank" class="hover-target">LinkedIn [cite: 4]</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div class="modal" id="lightbox">
-        <div class="modal-close hover-target">CLOSE</div>
-        <div class="modal-content" id="modal-content"></div>
+  <!-- Sticky Minimal Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo mono">aayush.dev</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Background</a>
+        <a href="#software">Software</a>
+        <a href="#art">Archive</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn mono" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+        <span id="theme-icon">☀</span>
+      </button>
     </div>
+  </header>
 
-    <script src="script.js"></script>
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <p class="eyebrow mono">/ saarbrücken, de — b.sc. mint (it)</p>
+      <h1>Hi, I'm Aayush.</h1>
+      <p class="hero-bio">
+        I'm a first-semester IT student at Saarland University focused on low-level systems programming, data analytics, and functional programming. Before diving into C, RISC-V, and OCaml, I spent five years crafting 3D environments and motion graphics.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:aayush@example.com" class="btn-primary mono">Say hi →</a>
+        <a href="https://github.com/aayushhbhattarai" target="_blank" rel="noopener noreferrer" class="btn-secondary mono">GitHub</a>
+        <a href="https://www.linkedin.com/in/aayushbhattarai1/" target="_blank" rel="noopener noreferrer" class="btn-secondary mono">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="section-header">
+        <span class="section-label mono">/ about</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Currently pursuing my Bachelor's in MINT with a specialization in Information Technology at <strong>Universität des Saarlandes</strong>. My coursework and side projects center on understanding how software runs close to the hardware—writing Unix shells and hex dump utilities in C, validating IBANs in RISC-V assembly, and exploring recursion and structural induction in OCaml.
+          </p>
+          <p>
+            Outside of university problem sets and terminal windows, I'm an avid football fan—which naturally led me to build Python data pipelines for profiling World Cup teams and analyzing match metrics.
+          </p>
+        </div>
+        <div class="about-skills">
+          <p class="skills-title mono">Core Technologies &amp; Tools</p>
+          <ul class="skills-list mono">
+            <li>C / C++</li>
+            <li>Python (Data &amp; Analytics)</li>
+            <li>RISC-V Assembly</li>
+            <li>OCaml (Programming 1)</li>
+            <li>HTML5 &amp; CSS3</li>
+            <li>Git &amp; Linux CLI</li>
+            <li>Blender (5 yrs)</li>
+            <li>Adobe Photoshop (5 yrs)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience / Background Tabs -->
+    <section id="experience" class="section">
+      <div class="section-header">
+        <span class="section-label mono">/ background</span>
+      </div>
+      <div class="tabs-container">
+        <div class="tab-list" role="tablist" aria-label="Academic and Creative Background">
+          <button class="tab-btn active mono" role="tab" aria-selected="true" data-tab="uni">Saarland University</button>
+          <button class="tab-btn mono" role="tab" aria-selected="false" data-tab="systems">Systems &amp; Data</button>
+          <button class="tab-btn mono" role="tab" aria-selected="false" data-tab="creative">3D &amp; Visual Design</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel active" id="panel-uni" role="tabpanel">
+            <div class="panel-header">
+              <h3>B.Sc. MINT — IT Specialization <span class="accent">@ Universität des Saarlandes</span></h3>
+              <span class="panel-date mono">1st Semester · Saarbrücken, Germany</span>
+            </div>
+            <ul class="panel-bullets">
+              <li>Building strong mathematical and algorithmic foundations in functional programming using OCaml (Programming 1), focusing on recursion, higher-order functions, and structural induction.</li>
+              <li>Studying computer architecture and low-level execution models through RISC-V assembly programming.</li>
+              <li>Transitioning focus from purely visual media toward systems software, memory management, and quantitative data analysis.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="panel-systems" role="tabpanel" hidden>
+            <div class="panel-header">
+              <h3>Independent Software &amp; Systems Development</h3>
+              <span class="panel-date mono">C · Python · RISC-V · GitHub</span>
+            </div>
+            <ul class="panel-bullets">
+              <li>Engineered POSIX-style command-line tools in C, including a custom mini-shell supporting process execution and a binary hex-dump inspector.</li>
+              <li>Developed an interactive Python and Jupyter analytics workspace to evaluate football match dynamics and profile national World Cup squads.</li>
+              <li>Implemented low-level checksum verification logic using RISC-V assembly alongside a GUI-driven matrix multiplication tool in C.</li>
+            </ul>
+          </div>
+
+          <div class="tab-panel" id="panel-creative" role="tabpanel" hidden>
+            <div class="panel-header">
+              <h3>3D Artist &amp; Graphic Designer <span class="accent">· Freelance &amp; Personal</span></h3>
+              <span class="panel-date mono">5 Years Experience · Blender &amp; Photoshop</span>
+            </div>
+            <ul class="panel-bullets">
+              <li>Created 40+ original 3D environment renders, stylized character compositions, and animated sequences in Blender and Godot.</li>
+              <li>Designed custom brand marks, poster recreations, and digital illustrations in Adobe Photoshop.</li>
+              <li>Applies strong visual hierarchy, lighting intuition, and spatial reasoning to modern web interfaces and data visualizations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Software Projects Section -->
+    <section id="software" class="section">
+      <div class="section-header">
+        <span class="section-label mono">/ software</span>
+        <span class="section-sub mono">Selected repositories from github.com/aayushhbhattarai</span>
+      </div>
+      <div id="software-grid" class="software-grid">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </section>
+
+    <!-- Creative / Art Archive Section -->
+    <section id="art" class="section">
+      <div class="section-header">
+        <span class="section-label mono">/ visual archive</span>
+        <span class="section-sub mono">5 years of Blender, Photoshop &amp; motion studies</span>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter visual archive">
+        <button class="filter-btn active mono" data-filter="all">All (44)</button>
+        <button class="filter-btn mono" data-filter="3d">3D &amp; Environments</button>
+        <button class="filter-btn mono" data-filter="video">Motion / MP4</button>
+        <button class="filter-btn mono" data-filter="character">Character &amp; Stylized</button>
+        <button class="filter-btn mono" data-filter="design">Logos &amp; Graphics</button>
+      </div>
+      <div id="art-grid" class="art-grid">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>© 2026 Aayush Bhattarai</span>
+      <div class="footer-links">
+        <a href="https://github.com/aayushhbhattarai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/aayushbhattarai1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:aayush@example.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Media preview">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close mono" aria-label="Close modal">[ esc / close ]</button>
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <p id="lightbox-caption" class="lightbox-caption mono"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
